@@ -50,6 +50,7 @@ button:disabled{opacity:.45;cursor:default}
 .ansline{font-weight:800;margin:12px 2px 0;font-size:16px;height:1.5em;overflow:hidden}
 .sechead{font-size:15px;color:#93b4d8;margin:18px 2px 10px;font-weight:800}
 .xmark{position:absolute;top:14px;right:14px;background:#123a7a;border:1px solid #38bdf8;color:#bae6fd;font-size:16px;font-weight:800;line-height:1;border-radius:99px;padding:3px 9px}
+.dua{margin:16px 2px 4px;padding:14px 10px 4px;border-top:1px dashed #1e3a66;text-align:center;font-size:19px;font-weight:700;line-height:1.7;color:#5eead4}
 @media(max-width:560px){.sig .name{font-size:21px}header{padding-top:52px}}
 </style>
 </head>
@@ -212,13 +213,16 @@ function renderQuiz(main){
      text line; option colours alone show the result. Keep the empty
      reserved-space div so answering never shifts the page (scroll stability). */
   let ansline=`<div class="ansline" aria-hidden="true">&nbsp;</div>`;
+  /* Mohamed: «لا تنسونا من صالح دعائكم» after the last question of each
+     lecture set only (not All/Repeated/Mistakes). */
+  let dua=(set.lec&&view.idx===list.length-1)?`<div class="dua" dir="rtl">لا تنسونا من صالح دعائكم ✨</div>`:"";
   main.innerHTML=`<div class="card">
     <div class="qnum">${esc(title)} · Question ${view.idx+1} of ${list.length} · Answered ${done}/${list.length}</div>
     ${pbar(done,list.length)}
     ${q.extra?`<span class="xmark">+</span>`:""}
     <div class="q">${esc(q.stem)}</div>
     ${view.setId==="repeated"&&q.rep>=2?`<div class="src">متكرر ×${q.rep}</div>`:""}
-    ${opts}${ansline}
+    ${opts}${ansline}${dua}
     ${q.bp?`<div class="src">${esc(q.bp)}</div>`:`<div class="src" aria-hidden="true">&nbsp;</div>`}
     <div class="src">${q.extra?"Source: ":"Past exam: "}${esc(q.src)}${q.gem?" · Gemini":""}</div>
     <div class="row">
