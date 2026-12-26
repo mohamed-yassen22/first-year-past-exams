@@ -285,8 +285,9 @@ function renderQuiz(main){
      reserved-space div so answering never shifts the page (scroll stability). */
   let ansline=`<div class="ansline" aria-hidden="true">&nbsp;</div>`;
   /* Mohamed: «لا تنسونا من صالح دعائكم» after the last question of each
-     lecture set only (not All/Repeated/Mistakes). */
-  let dua=(set.lec&&view.idx===list.length-1)?`<div class="dua" dir="rtl">لا تنسونا من صالح دعائكم ✨</div>`:"";
+     lecture set, and «+ متنسيش لا تنسونا من صالح دعائكم» after Q60 of
+     each Model too (not All/Repeated/Mistakes). */
+  let dua=((set.lec||set.model)&&view.idx===list.length-1)?`<div class="dua" dir="rtl">لا تنسونا من صالح دعائكم ✨</div>`:"";
   /* Mohamed 2026-12-26: «خليها تحت الاجابات مش ف الاجابة نفسها» — the
      models' closing line goes BELOW the options on Q60 of each model,
      not inside option E. */
@@ -297,7 +298,7 @@ function renderQuiz(main){
     ${q.extra?`<span class="xmark">+</span>`:""}
     <div class="q">${esc(q.stem)}</div>
     ${view.setId==="repeated"&&q.rep>=2?`<div class="src">متكرر ×${q.rep}</div>`:""}
-    ${opts}${ansline}${dua}${mfooter}
+    ${opts}${ansline}${mfooter}${dua}
     ${q.bp?`<div class="src">${esc(q.bp)}</div>`:`<div class="src" aria-hidden="true">&nbsp;</div>`}
     <div class="src">${(q.extra||q.model)?"Source: ":"Past exam: "}${esc(q.src)}${q.gem?" · Gemini":""}</div>
     <div class="row">
