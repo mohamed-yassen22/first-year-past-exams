@@ -367,7 +367,7 @@ function renderEntry(main){
 function renderHome(main){
   let h=`<div class="row" style="margin:0 0 12px"><button onclick="goHome()">Back</button></div>`;
   h+=`<div class="sechead">المحاضرات · Lectures</div>`;
-  SETS.filter(s=>s.lec).forEach(s=>{h+=setCard(s)});
+  SETS.filter(s=>s.lec&&setQuestions(s).length>0).forEach(s=>{h+=setCard(s)});
   h+=`<div class="sechead">✨</div>`;
   let mdone=MODEL_QUESTIONS.filter(q=>state[q.id]!==undefined).length;
   let fdone=FORMATIVE_QUESTIONS.filter(q=>state[q.id]!==undefined).length;
@@ -379,13 +379,13 @@ function renderHome(main){
 function renderModels(main){
   let h=`<div class="row" style="margin:0 0 12px"><button onclick="goAnatomy()">Back</button></div>`;
   h+=`<div class="sechead">د احمد علي Models</div>`;
-  SETS.filter(s=>s.model).forEach(s=>{h+=setCard(s)});
+  SETS.filter(s=>s.model&&setQuestions(s).length>0).forEach(s=>{h+=setCard(s)});
   main.innerHTML=h;
 }
 function renderProfessionalism(main){
   let h=`<div class="row" style="margin:0 0 12px"><button onclick="goHome()">Back</button></div>`;
   h+=`<div class="sechead">Professionalism</div>`;
-  SETS.filter(s=>s.proflec||s.profsub).forEach(s=>{h+=setCard(s)});
+  SETS.filter(s=>(s.proflec||s.profsub)&&setQuestions(s).length>0).forEach(s=>{h+=setCard(s)});
   let prac=PROF_QUESTIONS.filter(q=>q.practical);
   let pdone2=prac.filter(q=>state[q.id]!==undefined).length;
   h+=`<button class="lec" onclick="openPractical()"><b>Practical 🧪</b><span>Cases · ${prac.length} questions · ${pdone2}/${prac.length} answered</span>${pbar(pdone2,prac.length)}</button>`;
@@ -396,7 +396,7 @@ function renderProfessionalism(main){
 function renderProfModels(main){
   let h=`<div class="row" style="margin:0 0 12px"><button onclick="goProfessionalism()">Back</button></div>`;
   h+=`<div class="sechead">د احمد علي Models · Professionalism</div>`;
-  SETS.filter(s=>s.profmodel).forEach(s=>{h+=setCard(s)});
+  SETS.filter(s=>s.profmodel&&setQuestions(s).length>0).forEach(s=>{h+=setCard(s)});
   main.innerHTML=h;
 }
 function qById(id){return QUESTIONS.find(q=>q.id===id)||MODEL_QUESTIONS.find(q=>q.id===id)||FORMATIVE_QUESTIONS.find(q=>q.id===id)||PROF_QUESTIONS.find(q=>q.id===id)||PROF_MODEL_QUESTIONS.find(q=>q.id===id)}
